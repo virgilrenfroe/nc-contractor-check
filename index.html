@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NC Contractor Check</title>
+  <meta name="description" content="A free North Carolina guide to check a contractor’s license, lien-agent rule, permit, and contract before you sign. Nothing you type is sent anywhere.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2317382f' width='32' height='32'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23f7f3ea' font-family='Georgia' font-size='12'%3ENC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#job-form">Skip to the form</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="mast-kicker">
+        <p class="mark">NC-CHECK</p>
+        <p>North Carolina</p>
+      </div>
+      <h1>NC Contractor Check</h1>
+      <p>A plain guide for a homeowner, before you sign. Use it after a storm, or on an ordinary Tuesday.</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="app">
+    <p class="privacy"><strong>Nothing you type is sent anywhere.</strong> The math stays in your browser. There is no account, no analytics, and no tracking. Opening an official search button leaves this page and starts a new visit on that government site. This page does not attach your answers to that visit.</p>
+
+    <ol class="steps" aria-label="Steps">
+      <li><button type="button" data-step="1" aria-current="step"><span class="step-num">Step 1</span> The job</button></li>
+      <li><button type="button" data-step="2" disabled><span class="step-num">Step 2</span> Results</button></li>
+      <li><button type="button" data-step="3" disabled><span class="step-num">Step 3</span> Questions</button></li>
+    </ol>
+
+    <form id="job-form" novalidate>
+      <div id="form-errors" class="form-errors" role="alert" tabindex="-1" hidden></div>
+      <div class="panel">
+        <h2 data-step-heading="1" tabindex="-1">Tell us about the job</h2>
+        <p>Use your best estimate. You can change the answers later.</p>
+
+        <div class="field" data-field="job">
+          <label for="job">Job type</label>
+          <select id="job" name="job">
+            <option value="">Choose one</option>
+            <option value="roof">Roof</option>
+            <option value="siding">Siding</option>
+            <option value="windows">Windows</option>
+            <option value="kitchen">Kitchen</option>
+            <option value="bath">Bath</option>
+            <option value="addition">Addition</option>
+            <option value="electrical">Electrical</option>
+            <option value="plumbing-hvac">Plumbing or HVAC</option>
+            <option value="other">Other</option>
+          </select>
+          <p class="field-error" hidden>Choose the kind of job.</p>
+        </div>
+
+        <div class="field" data-field="cost">
+          <label for="cost">Rough cost <span class="req">required</span></label>
+          <input id="cost" name="cost" type="text" inputmode="decimal" autocomplete="off" aria-describedby="cost-hint">
+          <p class="hint" id="cost-hint">The whole job, in dollars. Commas and a dollar sign are fine.</p>
+          <p class="field-error" hidden>Enter the rough cost, using your best estimate.</p>
+        </div>
+
+        <div class="field" data-field="place">
+          <label for="place">City or county <span class="req">required</span></label>
+          <input id="place" name="place" type="text" autocomplete="address-level2" placeholder="Greensboro, or Guilford County" maxlength="80">
+          <p class="field-error" hidden>Enter the city or county.</p>
+        </div>
+
+        <fieldset class="field" data-field="occupied">
+          <legend>Is this an existing home that you live in? <span class="req">required</span></legend>
+          <p class="hint" id="occupied-hint">Say yes only for an existing single-family home you live in. A rental, a new house, or a house you do not live in is a no.</p>
+          <div class="choice-row" role="radiogroup" aria-describedby="occupied-hint">
+            <label class="choice"><input type="radio" name="occupied" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" name="occupied" value="no"> No</label>
+          </div>
+          <p class="field-error" hidden>Say whether this is an existing home you live in.</p>
+        </fieldset>
+
+        <fieldset class="field" data-field="storm">
+          <legend>Did the contractor come to your door, or is this after a storm? <span class="req">required</span></legend>
+          <p class="hint" id="storm-hint">Say yes if either one is true.</p>
+          <div class="choice-row" role="radiogroup" aria-describedby="storm-hint">
+            <label class="choice"><input type="radio" name="storm" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" name="storm" value="no"> No</label>
+          </div>
+          <p class="field-error" hidden>Say whether the contractor came to your door, or this is after a storm.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="name">Contractor name <span class="hint">optional</span></label>
+          <input id="name" name="name" type="text" autocomplete="organization" maxlength="120">
+          <p class="hint">Used only so you can copy it into an official search. It is not looked up from this page.</p>
+        </div>
+
+        <div class="field">
+          <label for="license">License number <span class="hint">optional</span></label>
+          <input id="license" name="license" type="text" autocomplete="off" maxlength="40" spellcheck="false">
+        </div>
+
+        <div class="actions">
+          <button type="submit">See what to check</button>
+        </div>
+      </div>
+    </form>
+
+    <section id="results" class="panel" hidden aria-live="polite"></section>
+
+    <section id="checklist" class="panel" hidden>
+      <h2 data-step-heading="3" tabindex="-1">Checklist and questions</h2>
+      <p>Ask these before you sign. Write the answers on the contract or on paper you keep.</p>
+      <div data-check-body></div>
+      <div class="actions">
+        <button type="button" class="secondary" id="edit-3">Change answers</button>
+        <button type="button" class="secondary" id="back-results">Back to results</button>
+        <button type="button" id="print-3">Print or save as PDF</button>
+      </div>
+    </section>
+
+    <section id="sources" class="panel sources">
+      <h2>Sources</h2>
+      <p>Rules checked November 2026. Open the official page again before you rely on a figure. If a link later fails, do not guess a replacement.</p>
+      <h3>General contractors</h3>
+      <ul>
+        <li><a href="https://www.nclbgc.org/">N.C. Licensing Board for General Contractors</a>. Phone (919) 571-4183</li>
+        <li><a href="https://www.nclbgc.org/faq-consumers/">Consumer FAQ</a> — license at $40,000 or more (G.S. 87-1)</li>
+        <li><a href="https://portal.nclbgc.org/public/search">Verify a general contractor license</a></li>
+        <li><a href="https://www.nclbgc.org/classifications-and-limitations/">Classifications and limitations</a> — Limited $750,000, Intermediate $1,500,000, Unlimited</li>
+        <li><a href="https://www.nclbgc.org/remodeling-home-improvement-contracts/">Remodeling and home-improvement contracts</a></li>
+        <li><a href="https://www.nclbgc.org/complaints/">Complaints</a> and the <a href="https://portal.nclbgc.org/NCLBGCNewComplaint/New">complaint form</a></li>
+        <li><a href="https://www.nclbgc.org/2025/06/03/after-the-storm-comes-the-scam-protect-yourself/">After the storm</a></li>
+        <li><a href="https://www.nclbgc.org/homeowners-recovery-fund/">Homeowners Recovery Fund</a>. Phone (919) 420-7991</li>
+      </ul>
+      <h3>Electrical</h3>
+      <ul>
+        <li><a href="https://www.ncbeec.org/">State Board of Examiners of Electrical Contractors</a>. Phone (919) 733-9042</li>
+        <li><a href="https://www.ncbeec.org/licensing/">Licensing page</a> — Limited $60,000 and 600 volts; Intermediate $150,000; Unlimited</li>
+        <li><a href="https://arls-public.ncbeec.org/public/search">Verify an electrical license</a></li>
+        <li><a href="https://www.ncbeec.org/complaints/">Electrical complaints</a> and the <a href="https://arls-public.ncbeec.org/Complaint/New">complaint form</a></li>
+        <li><a href="http://ncrules.state.nc.us/ncac/title%2021%20-%20occupational%20licensing%20boards%20and%20commissions/chapter%2018%20-%20electrical%20contractors/subchapter%20b/21%20ncac%2018b%20.0303.html">21 NCAC 18B .0303</a> — project-value rule still using $60,000 and $150,000</li>
+      </ul>
+      <h3>Plumbing, heating, and fire sprinkler</h3>
+      <ul>
+        <li><a href="https://nclicensing.org/">State Board of Examiners of Plumbing, Heating and Fire Sprinkler Contractors</a>. Phone (919) 875-3612</li>
+        <li><a href="https://nclicensing.org/consumer-awareness/">Consumer awareness</a>. Do not use this page for the general-contractor dollar line. It has carried the old $30,000 figure. Use G.S. 87-1 and nclbgc.org: $40,000.</li>
+        <li><a href="https://public.nclicensing.org/Public/Search">Verify a plumbing or heating license</a></li>
+        <li><a href="https://nclicensing.org/complaint-info/">Complaint information</a> and the <a href="https://public.nclicensing.org/Complaint/New">complaint form</a></li>
+      </ul>
+      <h3>Business name, lien agent, and help</h3>
+      <ul>
+        <li><a href="https://www.sosnc.gov/online_services/search/by_title/search_Business_Registration">N.C. Secretary of State business search</a>. This is the search linked from sosnc.gov today.</li>
+        <li><a href="https://www.sosnc.gov/divisions/business_registration/">Business registration division</a></li>
+        <li><a href="https://www.ncdoi.gov/insurance-industry/form-and-rate-filings/property-and-casualty-pc/title-lien-agents">N.C. Department of Insurance, lien-agent list</a>. Toll free 855-408-1212</li>
+        <li><a href="https://www.liensnc.com/">LiensNC</a>. The filing system the Department points to. Not a .gov site.</li>
+        <li><a href="https://ncdoj.gov/file-a-complaint/consumer-complaint/">Attorney General consumer complaint</a>. 1-877-5-NO-SCAM (1-877-566-7226). Outside NC (919) 716-6000. En español (919) 716-0058</li>
+        <li><a href="https://ncdoj.gov/protecting-consumers/purchases-and-contracts/right-to-cancel/">Right to cancel</a></li>
+        <li><a href="https://ncdoj.gov/protecting-consumers/home-repair-and-products/home-improvement/">Home improvement</a></li>
+        <li><a href="https://ncdoj.gov/protecting-consumers/home-repair-and-products/roofers/">Roofers</a></li>
+        <li><a href="https://ncdoj.gov/consumer-alert-watch-out-for-storm-repair-scams/">Storm repair scams</a></li>
+        <li><a href="https://ncdoj.gov/file-a-complaint/price-gouging/">Price gouging</a></li>
+        <li><a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429">FTC Cooling-Off Rule, 16 CFR Part 429</a></li>
+        <li><a href="https://www.ncosfm.gov/codes">Office of State Fire Marshal, codes</a>. Toll free 800-634-7854</li>
+        <li><a href="https://www.bbb.org">Better Business Bureau</a>. 703-276-0100, as listed by the licensing board. Not a license record.</li>
+      </ul>
+      <h3>Statutes</h3>
+      <ul>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_87/GS_87-1.html">G.S. 87-1</a> — general contractor; $40,000</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_87/GS_87-10.html">G.S. 87-10</a> — classification and dollar limitation</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_87/GS_87-14.html">G.S. 87-14</a> — permits at $40,000 or more</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_87/GS_87-43.html">G.S. 87-43</a> — electrical contracting</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_87/GS_87-43.1.html">G.S. 87-43.1</a> — electrical exceptions</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_87/GS_87-43.3.html">G.S. 87-43.3</a> — electrical class ceilings the Board may set</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_87/GS_87-21.html">G.S. 87-21</a> — plumbing, heating, and fire sprinkler contracting</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_44A/GS_44A-11.1.html">G.S. 44A-11.1</a> — lien agent</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_44A/GS_44A-8.html">G.S. 44A-8</a> — claim of lien</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_44A/GS_44A-18.html">G.S. 44A-18</a> — subcontractor lien on funds</li>
+        <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_25A/GS_25A-38.html">G.S. 25A-38</a>, <a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_25A/GS_25A-39.html">G.S. 25A-39</a>, and <a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_25A/GS_25A-40.html">G.S. 25A-40</a> — home-solicitation sale and the three-business-day cancel right</li>
+      </ul>
+    </section>
+
+    <section id="limits" class="limits">
+      <h2>Limits</h2>
+      <p>This page is general information for a North Carolina homeowner. It is not legal advice. It does not look up a license, and it does not tell you that a contractor is honest, insured, or allowed to do your job.</p>
+      <p>It applies the public rules linked above to the price and the answers you gave. Exceptions exist. A person who builds on land they own, for their own family to occupy, is treated differently from a contractor you hire. Local permit rules differ by city and county. This page does not know your city’s permit office.</p>
+      <p>A license search is a record. You still have to read the status, the classification, and the limitation. On a general contractor license, the dollar limit does not include the cost of the land or ancillary costs to improve the land (G.S. 87-10).</p>
+      <p>The 3-day cancellation rules, G.S. 25A-39 and 16 CFR Part 429, do not apply to every contract. This page will not say yes or no for yours.</p>
+      <p>Electrical class dollars on this page are the figures on the electrical board’s licensing page in November 2026: $60,000 and $150,000. G.S. 87-43.3 allows higher ceilings. Use the Board page if it changes.</p>
+      <p>Licensing boards cannot order a contractor to make repairs or return your money. The Homeowners Recovery Fund is a last resort, and a full recovery is not guaranteed.</p>
+      <p>Rules checked November 2026.</p>
+    </section>
+  </main>
+
+  <article id="report" aria-hidden="true"></article>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Free and independent. Not legal advice.</p>
+      <p class="mark">NC-CHECK</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap">
+      <p class="privacy">This page needs JavaScript to do the math in your browser. The script stays on your device. It does not send what you type anywhere. The sources and the limits are in the page above.</p>
+    </div>
+  </noscript>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
