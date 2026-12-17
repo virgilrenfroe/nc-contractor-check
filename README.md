@@ -43,3 +43,7 @@ Official license searches open in a new tab. Those search pages do not accept a 
 - `styles.css` — layout, including print
 - `rules.js` — the $40,000 tests
 - `app.js` — the form, the wording, and print
+
+## License
+
+MIT. See [LICENSE](LICENSE).
